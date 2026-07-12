@@ -7,6 +7,7 @@ import { ShowsTab } from "./components/ShowsTab";
 import { TopTipsTab } from "./components/TopTipsTab";
 import { useBannerAd } from "./hooks/useAdMob";
 import { SplashOverlay } from "./components/SplashOverlay";
+import { InstallPrompt } from "./components/InstallPrompt";
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabKey>("shows");
@@ -18,6 +19,7 @@ function App() {
       {Capacitor.isNativePlatform() && <SplashOverlay />}
       <Header search={activeTab === "shows" ? search : undefined} onSearchChange={activeTab === "shows" ? setSearch : undefined} />
       <Tabs active={activeTab} onChange={setActiveTab} />
+      {!Capacitor.isNativePlatform() && <InstallPrompt />}
       <AppIntro />
 
       <main className="mx-auto w-full max-w-6xl px-4 py-6 flex-1">
