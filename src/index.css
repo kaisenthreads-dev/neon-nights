@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0a0a0d;
+  --color-ash: #151318;
+  --color-ash-2: #1c1a20;
+  --color-crimson: #d71c3f;
+  --color-pink: #ff2fa6;
+  --color-cyan: #29f1d4;
+  --color-bone: #edeae2;
+  --color-smoke: #8b8791;
+
+  --font-display: "Anton", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 47, 166, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(41, 241, 212, 0.06), transparent);
+    background-attachment: fixed;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+}
+
+@layer utilities {
+  .torn-edge {
+    background-image: radial-gradient(circle at 6px 6px, transparent 5px, var(--color-void) 5.5px);
+    background-size: 12px 12px;
+    background-repeat: repeat-y;
+  }
+
+  .dashed-divider {
+    border-left: 2px dashed rgba(139, 135, 145, 0.35);
+  }
+
+  .neon-oni-glow {
+    box-shadow: 0 0 0 1.5px var(--color-pink), 0 0 24px -4px var(--color-pink), 0 0 40px -12px var(--color-cyan);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-ash-2);
+    border-radius: 4px;
+  }
+}
